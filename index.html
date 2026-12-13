@@ -106,15 +106,15 @@
 
     /* 下载入口 + 网页版画面；上内边距要比 nav 高出一截，点「下载 App」跳过来时标题不贴着 nav */
     #download { padding: clamp(100px, 9vw, 128px) 0 clamp(120px, 13vw, 184px); }
-    .dl-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: clamp(36px, 4vw, 52px); }
+    .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1.4fr)) minmax(0, 1fr); gap: 20px; margin-top: clamp(36px, 4vw, 52px); }
     .dl { display: flex; flex-direction: column; gap: 10px; padding: 32px 30px; border-radius: 24px; background: var(--surface); border: 1px solid var(--rule); }
     .dl h3 { font-size: 28px; line-height: 1.3; }
     .dl .state { font-size: 14px; color: var(--fg-3); }
     .dl .state.on { color: var(--accent); font-weight: 600; }
     .dl .btn { align-self: flex-start; margin-top: auto; }
-    .dl--web { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px 28px; }
-    .dl--web > :not(.qr) { grid-column: 1; }
-    .dl--web .btn { margin-top: 14px; }
+    .dl--qr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr auto; align-items: start; gap: 10px 24px; }
+    .dl--qr > :not(.qr) { grid-column: 1; }
+    .dl--qr .btn { margin-top: 14px; justify-self: start; }
     .qr { grid-column: 2; grid-row: 1 / span 4; margin: 0; text-align: center; font-size: 13px; }
     .qr img { width: 120px; height: 120px; padding: 8px; border-radius: 12px; background: var(--white); }
     .qr figcaption { margin-top: 10px; }
@@ -172,6 +172,11 @@
 
     .dock { display: none; }
 
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      .dl { padding: 26px 20px; column-gap: 14px; }
+      .dl .btn { padding-inline: 16px; }
+      .qr img { width: 104px; height: 104px; }
+    }
     @media (max-width: 1023px) {
       .stage .phone { right: -1%; width: 26%; }
       .row { grid-template-columns: minmax(0, 1fr); }
@@ -199,7 +204,7 @@
       .hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 360px; margin-top: 28px; }
       .hero .actions .btn { min-height: 52px; padding: 0 12px; font-size: 16px; }
       .hero .status { margin-top: 14px; font-size: 13px; }
-      .dl--web { grid-template-columns: minmax(0, 1fr); }
+      .dl--qr { grid-template-columns: minmax(0, 1fr); }
       .qr { display: none; }
       .stage { margin-top: 56px; }
       .stage .window { display: none; }
@@ -253,36 +258,40 @@
         <p class="lead">做图、剪视频、做 PPT，说一句需求，工作日当天报价。</p>
         <div class="actions">
           <a class="btn btn-primary btn-lg" href="app/">进入网页版</a>
-          <a class="btn btn-line btn-lg" href="#download">下载 App</a>
+          <a class="btn btn-line btn-lg" href="https://apps.apple.com/cn/app/aitron/id6843444537">下载 iPhone 版</a>
         </div>
-        <p class="status">iPhone 版在内测，Android 版暂未开放</p>
+        <p class="status">iPhone 版已上架 App Store，安卓版暂未开放</p>
       </div>
     </section>
 
     <section class="block" id="download" aria-labelledby="dl-title">
       <div class="wrap">
-        <h2 class="d" id="dl-title">现在就能用网页版</h2>
+        <h2 class="d" id="dl-title">现在就用 Aitron</h2>
         <div class="dl-grid">
-          <article class="dl dl--web">
+          <article class="dl dl--qr">
             <h3 class="d">网页版</h3>
             <p class="state on">已开放</p>
-            <p>电脑、手机的浏览器都能打开，不用安装。</p>
+            <p>电脑和手机都能用，无需安装。</p>
             <a class="btn btn-primary" href="app/">进入网页版</a>
             <figure class="qr">
               <img src="assets/qr-app.svg" width="120" height="120" alt="二维码：在手机上打开 Aitron 网页版">
-              <figcaption>手机扫一扫</figcaption>
+              <figcaption>扫码打开网页版</figcaption>
             </figure>
           </article>
-          <article class="dl">
+          <article class="dl dl--qr">
             <h3 class="d">iPhone</h3>
-            <p class="state">内测中</p>
-            <p>上架 App Store 以后，下载链接放在这里。</p>
-            <span class="btn btn-off">即将上架</span>
+            <p class="state on">免费下载</p>
+            <p>随时查看报价，接收订单进度提醒。</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/cn/app/aitron/id6843444537">App Store 下载</a>
+            <figure class="qr">
+              <img src="assets/qr-app-store.svg" width="120" height="120" alt="二维码：在 App Store 下载 Aitron">
+              <figcaption>扫码下载 iPhone 版</figcaption>
+            </figure>
           </article>
           <article class="dl">
             <h3 class="d">Android</h3>
             <p class="state">暂未开放</p>
-            <p>安装包（APK）准备好以后，就放在这里下载。</p>
+            <p>可先通过网页版下单、查看进度和下载成品。</p>
             <span class="btn btn-off">敬请期待</span>
           </article>
         </div>
@@ -385,7 +394,7 @@
 
   <div class="dock" role="group" aria-label="快速入口">
     <a class="btn btn-primary" href="app/">进入网页版</a>
-    <a class="btn btn-line" href="#download">下载 App</a>
+    <a class="btn btn-line" href="https://apps.apple.com/cn/app/aitron/id6843444537">下载 iPhone 版</a>
   </div>
 
   <script>
