@@ -48,7 +48,7 @@ footer a{color:var(--muted);text-decoration:none}
 <main>
 <header class="bar"><a class="brand" href="/">Aitron<span>智速工厂</span></a><a href="index.html">全部协议与规则</a></header>
 <h1>Aitron 智速工厂隐私政策</h1>
-<div class="subs"><p class="sub">（2026年11月24日发布　自2026年12月1日起施行）</p></div>
+<div class="subs"><p class="sub">（2026年11月24日发布　自2026年12月1日起施行　2026年12月14日更新）</p></div>
 <p>深圳市智速工场科技有限公司（以下简称“我们”）深知个人信息对你的重要性，将按照《中华人民共和国个人信息保护法》等法律法规的规定，遵循合法、正当、必要和诚信的原则处理你的个人信息。</p>
 <p>本政策适用于你使用 Aitron 智速工厂网页端、iOS 客户端和 Android 客户端（以下统称“Aitron”）提供的服务。<strong>请你在使用 Aitron 前仔细阅读并充分理解本政策，特别是以加粗方式提示的内容，包括敏感个人信息的处理、个人信息的出境、自动化决策以及你的权利。</strong></p>
 <p><strong>你不同意本政策的，仍可以浏览 Aitron 的服务介绍、价目表等公开内容，并在本机编写需求草稿；但登录、下单、沟通、上传等功能需要你同意本政策后才能使用。</strong></p>
@@ -78,7 +78,7 @@ footer a{color:var(--muted);text-decoration:none}
 <p>2. 订单履行过程中，我们记录报价与确认记录、订单状态、修改意见、变更确认、验收、投诉和售后说明，用于履行订单、处理售后和解决纠纷。</p>
 <p>3. <strong>你上传的素材可能包含你或者他人的肖像、姓名、学校、工作经历等个人信息（例如简历、简历照片精修、毕业论文）。请仅上传完成订单所必需的内容；涉及他人个人信息的，请事先取得本人同意，本人不满14周岁的，请事先取得其监护人同意。我们仅将素材用于完成该订单。</strong></p>
 <h3>（四）支付与退款</h3>
-<p>你通过微信支付或者支付宝付款时，我们会向支付机构提供订单号、金额和服务名称，并接收支付机构返回的支付状态和交易流水号，用于确认付款、办理退款和对账。你的银行卡号、支付账号和支付密码由支付机构收集和处理，我们不会获取。</p>
+<p>你通过微信支付或者支付宝付款时，我们会向支付机构提供订单号、金额和服务名称，并接收支付机构返回的支付状态和交易流水号，用于确认付款、办理退款和对账。你的银行卡号、支付账号和支付密码由支付机构收集和处理，我们不会获取。你在 iOS 客户端选择微信支付时，Aitron 通过微信 Open SDK 调起微信完成付款，详见附录二。</p>
 <h3>（五）发票</h3>
 <p>你申请发票时，我们收集发票类型、发票抬头、纳税人识别号和接收邮箱；申请增值税专用发票的，还收集注册地址、注册电话、开户银行和银行账号。上述信息用于开具和发送电子发票，并依法保存会计资料。</p>
 <h3>（六）沟通与客服</h3>
@@ -208,6 +208,7 @@ footer a{color:var(--muted);text-decoration:none}
 <tr><td>腾讯云身份信息核验</td><td>腾讯云计算（北京）有限责任公司</td><td>制作人员实名认证</td><td>姓名、身份证件号码</td><td>委托处理</td></tr>
 <tr><td>腾讯电子签</td><td>深圳市腾讯计算机系统有限公司</td><td>制作人员签署合作协议、填写收款信息</td><td>签署姓名、手机号、身份证件号码、银行账户</td><td>向第三方提供</td></tr>
 <tr><td>微信支付</td><td>财付通支付科技有限公司</td><td>微信支付付款和退款</td><td>订单号、金额、服务名称</td><td>向第三方提供</td></tr>
+<tr><td>微信 Open SDK（仅 iOS 客户端）</td><td>深圳市腾讯计算机系统有限公司</td><td>判断本机是否安装微信；你选择微信支付时调起微信完成付款</td><td>微信支付订单标识、支付结果状态；设备型号（仅保存在本机）；调起和返回时读写剪切板，用于在 Aitron 与微信之间传递上述信息</td><td>SDK 在你的设备上运行，你同意本政策并登录后才初始化</td></tr>
 <tr><td>支付宝</td><td>支付宝（中国）网络技术有限公司</td><td>支付宝付款和退款</td><td>订单号、金额、服务名称</td><td>向第三方提供</td></tr>
 <tr><td>Expo 推送服务（expo-notifications）</td><td>650 Industries, Inc.（美国）</td><td>iOS 推送通知转发</td><td>推送令牌、通知编号、账号身份类别、通用提示文字</td><td>向境外提供</td></tr>
 <tr><td>Apple 推送通知服务（APNs）</td><td>Apple Inc.（美国）</td><td>iOS 推送通知</td><td>推送令牌、通知内容</td><td>系统服务，向境外提供</td></tr>
@@ -217,9 +218,10 @@ footer a{color:var(--muted);text-decoration:none}
 <p>1. 腾讯云（腾讯云开发 CloudBase、身份信息核验）：<a href="https://cloud.tencent.com/document/product/301/11470" rel="noreferrer">https://cloud.tencent.com/document/product/301/11470</a></p>
 <p>2. 腾讯电子签：<a href="https://res.ess.tencent.cn/cdn/tsign-static/html/terms/personal-information-protection-policy.html" rel="noreferrer">https://res.ess.tencent.cn/cdn/tsign-static/html/terms/personal-information-protection-policy.html</a></p>
 <p>3. 微信支付：<a href="https://www.tenpay.com/v3/helpcenter/low/privacy.shtml" rel="noreferrer">https://www.tenpay.com/v3/helpcenter/low/privacy.shtml</a></p>
-<p>4. 支付宝：<a href="https://render.alipay.com/p/c/180020570000000579/index.html" rel="noreferrer">https://render.alipay.com/p/c/180020570000000579/index.html</a></p>
-<p>5. Expo：<a href="https://expo.dev/privacy" rel="noreferrer">https://expo.dev/privacy</a></p>
-<p>6. Apple：<a href="https://www.apple.com.cn/legal/privacy/" rel="noreferrer">https://www.apple.com.cn/legal/privacy/</a></p>
+<p>4. 微信 Open SDK：<a href="https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/RYiYJkLOrQwu0nb8" rel="noreferrer">https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/RYiYJkLOrQwu0nb8</a></p>
+<p>5. 支付宝：<a href="https://render.alipay.com/p/c/180020570000000579/index.html" rel="noreferrer">https://render.alipay.com/p/c/180020570000000579/index.html</a></p>
+<p>6. Expo：<a href="https://expo.dev/privacy" rel="noreferrer">https://expo.dev/privacy</a></p>
+<p>7. Apple：<a href="https://www.apple.com.cn/legal/privacy/" rel="noreferrer">https://www.apple.com.cn/legal/privacy/</a></p>
 <p>Aitron 还使用 React Native、Expo 等开源基础组件实现界面显示、文件选择、本机存储和加密校验等功能。这些组件在你的设备上运行，不单独向第三方传输你的个人信息。</p>
 <nav class="others" aria-label="协议与规则"><p>协议与规则</p><a href="terms.html">用户服务协议</a><a href="payment.html">付款与制作须知</a><a href="coupons.html">优惠券与邀请规则</a><a href="minors.html">未成年人个人信息保护规则</a><a href="closure.html">账号注销须知</a></nav>
 <footer>
