@@ -2,6 +2,22 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin">
+  <script>
+    // 仅专用链接加载联调模块。在请求图片等资源前移除地址中的测试参数。
+    (() => {
+      if (location.origin !== "https://www.aitronservice.com") return;
+      const query = new URLSearchParams(location.search);
+      const tickets = query.getAll("jg_trial");
+      if (tickets.length !== 1 || !/^[a-f0-9]{48}$/.test(tickets[0])) return;
+      history.replaceState(history.state, "", location.pathname + location.hash);
+      addEventListener("DOMContentLoaded", () => {
+        import("./assets/juguang-trial-v1.js").then(m => m.startTrial(query)).catch(() => {
+          console.warn("官网联调模块未能载入，原有跳转不受影响");
+        });
+      }, { once: true });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aitron 智速工厂 | 深圳市智速工场科技有限公司</title>
   <meta name="description" content="好创意，找真人。做图、剪视频、做 PPT，说一句需求，工作日当天报价；智速制作师接单，公司审核后交付。">
