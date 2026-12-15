@@ -4,18 +4,57 @@
   <meta charset="utf-8">
   <meta name="referrer" content="strict-origin">
   <script>
-    // 仅专用链接加载联调模块。在请求图片等资源前移除地址中的测试参数。
+    // 联调链接与正式广告互斥。访问页面本身不触发转化。
     (() => {
       if (location.origin !== "https://www.aitronservice.com") return;
       const query = new URLSearchParams(location.search);
       const tickets = query.getAll("jg_trial");
-      if (tickets.length !== 1 || !/^[a-f0-9]{48}$/.test(tickets[0])) return;
-      history.replaceState(history.state, "", location.pathname + location.hash);
-      addEventListener("DOMContentLoaded", () => {
-        import("./assets/juguang-trial-v1.js").then(m => m.startTrial(query)).catch(() => {
-          console.warn("官网联调模块未能载入，原有跳转不受影响");
-        });
-      }, { once: true });
+      if (tickets.length) {
+        if (tickets.length !== 1 || !/^[a-f0-9]{48}$/.test(tickets[0])) return;
+        history.replaceState(history.state, "", location.pathname + location.hash);
+        addEventListener("DOMContentLoaded", () => {
+          import("./assets/juguang-trial-v1.js").then(m => m.startTrial(query)).catch(() => {
+            console.warn("官网联调模块未能载入，原有跳转不受影响");
+          });
+        }, { once: true });
+        return;
+      }
+
+      // 只处理已由平台筛选授权的广告流量。来源判断只用于区分渠道，不代替用户授权。
+      if (!query.has("click_id")) return;
+      const sources = query.getAll("utm_source");
+      const fromXhs = sources.length
+        ? sources.length === 1 && /^(?:xiaohongshu|xhs|rednote)$/i.test(sources[0])
+        : /^https:\/\/(?:[a-z0-9-]+\.)*(?:xiaohongshu\.com|xhslink\.com|rednote\.com)\//i.test(document.referrer)
+          || /\b(?:xiaohongshu|rednote)\b/i.test(navigator.userAgent);
+      if (!fromXhs) return;
+      // 平台标识中的加号不能按表单空格解码。使用后从地址栏移除，保留其他参数及锚点。
+      const ids = new URLSearchParams(location.search.replace(/\+/g, "%2B")).getAll("click_id");
+      const url = new URL(location.href);
+      url.searchParams.delete("click_id");
+      history.replaceState(history.state, "", url);
+      if (ids.length !== 1 || !/^[A-Za-z0-9][A-Za-z0-9._~+/=-]{7,511}$/.test(ids[0]) ||
+          /^(?:atest|demo[-_]|test[-_]|debug[-_]|click[_-]?id$|undefined$|null$)/i.test(ids[0])) return;
+      const optedOut = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+      if (optedOut()) return;
+
+      // 不写浏览器存储，不拦截链接。页面离开后允许请求完成，失败也不自动补发。
+      function onEntry(event) {
+        if (!event.isTrusted || event.defaultPrevented || event.button !== 0 || optedOut()) return;
+        const link = event.target.closest?.("a[data-entry]");
+        if (!link) return;
+        const entry = link.dataset.entry;
+        const web = entry === "web" && link.href === location.origin + "/app/";
+        const ios = entry === "ios" && link.href === "https://apps.apple.com/cn/app/aitron/id6843444537";
+        if (!web && !ios) return;
+        document.removeEventListener("click", onEntry);
+        fetch("/juguang-test", {
+          method: "POST", mode: "same-origin", credentials: "omit", redirect: "error",
+          referrerPolicy: "origin", keepalive: true, headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "entry", entry, click_id: ids[0] }),
+        }).catch(() => { /* 请求结果不明时仍保留正常跳转，防止重复统计。 */ });
+      }
+      document.addEventListener("click", onEntry);
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
